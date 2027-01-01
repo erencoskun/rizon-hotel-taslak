@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Web sitesi taslağı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0e13">
+<meta property="og:title" content="Web sitesi taslağı"><meta property="og:description" content="Özel önizleme">
+<link rel="icon" href="data:,">
+<style>html{background:#0b0e13;color:#e9e6e0;font:17px/1.55 system-ui,sans-serif}body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center}p{max-width:30ch;padding:0 24px;margin:0}i{display:block;width:7px;height:7px;margin:0 auto;border-radius:50%;background:#fff3e4;box-shadow:0 0 26px 8px #ffb87766;animation:n 1.8s ease-in-out infinite alternate}@keyframes n{from{opacity:.35}}@media(prefers-reduced-motion:reduce){i{animation:none}}</style>
+</head><body><main id="m"><i role="status" aria-label="Açılıyor"></i></main>
+<noscript><p>Bu sayfayı Safari ya da Chrome'da aç.</p></noscript>
+<script>
+(async()=>{const de=t=>{const p=document.createElement('p');p.textContent=t;document.getElementById('m').replaceChildren(p)};
+ const ad='onizleme:'+location.pathname;let k=/^#([a-z2-9]{18})$/.exec(location.hash)?.[1];
+ try{if(k)localStorage[ad]=k;else k=localStorage[ad]}catch{}
+ if(!k)return de('Bu özel bir önizleme. Açmak için sana gönderilen linkin tamamına bas.');
+ let b;try{const r=await fetch('s.bin',{cache:'no-cache'});if(!r.ok)throw 0;b=new Uint8Array(await r.arrayBuffer())}catch{return de('Sayfa yüklenemedi. İnternetini kontrol edip yeniden dene.')}
+ let h;try{const e=new TextEncoder,m=await crypto.subtle.importKey('raw',e.encode(k),'PBKDF2',false,['deriveKey']),a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:210000},m,{name:'AES-GCM',length:256},false,['decrypt']);h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},a,b.slice(28)))}
+ catch{try{delete localStorage[ad]}catch{}return de('Bu link eksik ya da artık geçerli değil.')}
+ try{history.replaceState(null,'',location.pathname)}catch{}
+ document.open();document.write(h);document.close()})();
+</script></body></html>
